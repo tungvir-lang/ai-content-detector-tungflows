@@ -1,13 +1,37 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AI Content Detector by Tungflows
 
-# Run and deploy your AI Studio app
+**An open-source toolkit for checking AI-generated text in Vietnamese.**
+**Bộ công cụ mã nguồn mở kiểm tra nội dung do AI viết, dành cho tiếng Việt.**
 
-This contains everything you need to run your app locally.
+[Live demo](https://ai-content-detector-tungflows.vercel.app) · [MIT License](LICENSE)
 
-View your app in AI Studio: https://ai.studio/apps/d19d39d9-cc6e-4166-9a2e-7abea6e5581a
+## Why this exists
 
+Vietnamese is spoken by roughly 100 million people, yet most AI-detection tools are built and evaluated for English. Newsrooms, hospitals and public agencies in Vietnam need a free tool they can inspect and run themselves. This project is built by a former journalist for that purpose.
+
+## Vì sao có dự án này
+
+Phần lớn công cụ phát hiện nội dung AI được xây dựng và đánh giá cho tiếng Anh. Tòa soạn, bệnh viện và cơ quan công lập ở Việt Nam cần một công cụ miễn phí, có thể tự kiểm tra và tự vận hành. Dự án do một người từng làm báo nhiều năm xây dựng cho mục đích đó.
+
+## What it does
+
+- **Web app:** paste text, get an AI-likelihood score (0–100) with reasoning and a sentence-by-sentence breakdown.
+- **MCP server:** six tools that AI agents can call directly from Claude Code, Cursor, Windsurf, VS Code or Google Antigravity: scoring, scoring from a URL, source tracing, Vietnamese writing-style analysis, fact-preserving rewriting, and batch scoring.
+
+## Status
+
+Early-stage, single maintainer. The detector currently runs on the Gemini API. Scores are an aid to editorial judgment, not proof that a text was written by AI.
+
+## Roadmap
+
+- Support for additional model providers and local models
+- Test suite and a public Vietnamese evaluation set
+- Packaged releases (npm, Docker)
+- Contribution guide
+
+## Contributing
+
+Issues and pull requests are welcome, in Vietnamese or English.
 ## Run Locally
 
 **Prerequisites:**  Node.js

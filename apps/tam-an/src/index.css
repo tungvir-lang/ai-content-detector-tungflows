@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Xanh lá xám: bình tĩnh, gần thiên nhiên, khác màu xanh dương "bệnh viện" quen thuộc. */
+  --color-brand-50: #effaf7;
+  --color-brand-100: #d7f2ea;
+  --color-brand-200: #b0e4d6;
+  --color-brand-300: #7fcfbd;
+  --color-brand-400: #4cb39f;
+  --color-brand-500: #2a9784;
+  --color-brand-600: #1d7a6b;
+  --color-brand-700: #1a6257;
+  --color-brand-800: #184f47;
+  --color-brand-900: #15413b;
+
+  /* Tím oải hương: màu nhấn cho chăm sóc tinh thần. */
+  --color-calm-50: #f5f3ff;
+  --color-calm-100: #ede9fe;
+  --color-calm-200: #ddd6fe;
+  --color-calm-500: #7c6ad6;
+  --color-calm-600: #6553c2;
+  --color-calm-700: #5341a3;
+
+  --color-sand-50: #f8f7f3;
+  --color-sand-100: #f0eee7;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: #dfe7e4;
+}
+
+/* Chế độ chữ lớn cho người cao tuổi: mọi kích thước tính bằng rem nên co giãn theo. */
+html.chu-lon {
+  font-size: 112.5%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #1f2a28;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chế độ riêng tư: che chẩn đoán, số tiền, chỉ số khi đưa điện thoại cho người khác xem. */
+html.rieng-tu .sensitive {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 0.2s;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.28s ease-out both;
+}
+
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.animate-sheet {
+  animation: sheet 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-sheet,
+  .animate-pop {
+    animation: none;
+  }
+}
